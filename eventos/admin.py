@@ -1,5 +1,6 @@
 from django.contrib import admin
 from .datos.models import Deporte, Evento, Participante, EventoParticipante
+from .datos.modelos_sanciones import Sancion
 from .datos.modelos_calendario import Encuentro
 
 
@@ -35,6 +36,33 @@ class EventoParticipanteAdmin(admin.ModelAdmin):
     list_filter = ('fecha_inscripcion', 'evento')
     search_fields = ('evento__nombre', 'participante__nombre', 'participante__apellido', 'numero_inscripcion')
     ordering = ('-fecha_inscripcion',)
+
+from .datos.modelos_sedes import Sede
+
+
+@admin.register(Sede)
+class SedeAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'tipo', 'ciudad', 'capacidad', 'disponible')
+    list_filter = ('tipo', 'disponible')
+    search_fields = ('nombre', 'ciudad')
+
+
+@admin.register(Sancion)
+class SancionAdmin(admin.ModelAdmin):
+    list_display = ('id', 'participante', 'evento', 'tipo', 'gravedad', 'activa', 'fecha_registro')
+    list_filter = ('tipo', 'gravedad', 'activa', 'fecha_registro')
+    search_fields = ('participante__nombre', 'participante__apellido', 'evento__nombre', 'motivo')
+    ordering = ('-fecha_registro',)
+
+from .datos.modelos_equipos import Equipo
+
+
+@admin.register(Equipo)
+class EquipoAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'deporte', 'ciudad', 'sede')
+    list_filter = ('deporte',)
+    search_fields = ('nombre', 'ciudad')
+    filter_horizontal = ('integrantes',)
 
 
 @admin.register(Encuentro)

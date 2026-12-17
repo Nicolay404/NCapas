@@ -1,5 +1,6 @@
 """Reglas de negocio de deportes"""
 from ..logica.deportes import DeporteLogica
+from ..logica.equipos import EquipoLogica
 from .errores import ReglaNegocioError
 
 
@@ -45,5 +46,9 @@ class DeporteNegocio:
         if DeporteLogica.tiene_eventos(deporte_id):
             raise ReglaNegocioError(
                 f"No se puede eliminar el deporte '{deporte.nombre}' porque tiene eventos asociados"
+            )
+        if EquipoLogica.hay_equipos_del_deporte(deporte_id):
+            raise ReglaNegocioError(
+                f"No se puede eliminar el deporte '{deporte.nombre}' porque tiene equipos asociados"
             )
         return DeporteLogica.eliminar(deporte_id)
