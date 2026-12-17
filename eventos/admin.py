@@ -2,6 +2,7 @@ from django.contrib import admin
 from .datos.models import Deporte, Evento, Participante, EventoParticipante
 from .datos.modelos_asistencia import Asistencia
 from .datos.modelos_sanciones import Sancion
+from .datos.modelos_calendario import Encuentro
 
 
 @admin.register(Deporte)
@@ -71,3 +72,12 @@ class EquipoAdmin(admin.ModelAdmin):
     list_filter = ('deporte',)
     search_fields = ('nombre', 'ciudad')
     filter_horizontal = ('integrantes',)
+
+
+@admin.register(Encuentro)
+class EncuentroAdmin(admin.ModelAdmin):
+    list_display = ('id', 'evento', 'fecha', 'hora', 'lugar', 'fecha_creacion')
+    list_filter = ('evento', 'fecha')
+    search_fields = ('evento__nombre', 'lugar', 'descripcion')
+    ordering = ('fecha', 'hora')
+    date_hierarchy = 'fecha'
