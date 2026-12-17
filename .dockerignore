@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+venv
+env
+.venv
+**/__pycache__
+*.py[cod]
+db.sqlite3
+staticfiles
+.env
+ADN-CREATIVO.md
+DISENO.md

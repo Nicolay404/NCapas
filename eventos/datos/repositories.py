@@ -138,7 +138,7 @@ class EventoRepository:
     def get_futuros() -> QuerySet[Evento]:
         """Obtener eventos futuros"""
         from django.utils import timezone
-        return Evento.objects.filter(fecha__gte=timezone.now()).select_related('deporte')
+        return Evento.objects.filter(fecha__gte=timezone.now()).select_related('deporte').order_by('fecha')
 
     @staticmethod
     def get_pasados() -> QuerySet[Evento]:
