@@ -50,6 +50,15 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'eventos:lista_sedes' %}">Sedes</a>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="sancionesDropdown" role="button" data-bs-toggle="dropdown">
+                            Sanciones
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'eventos:lista_sanciones' %}">Listar</a></li>
+                            <li><a class="dropdown-item" href="{% url 'eventos:crear_sancion' %}">Registrar</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>
