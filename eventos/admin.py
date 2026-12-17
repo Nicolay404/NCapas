@@ -52,3 +52,13 @@ class SancionAdmin(admin.ModelAdmin):
     list_filter = ('tipo', 'gravedad', 'activa', 'fecha_registro')
     search_fields = ('participante__nombre', 'participante__apellido', 'evento__nombre', 'motivo')
     ordering = ('-fecha_registro',)
+
+from .datos.modelos_equipos import Equipo
+
+
+@admin.register(Equipo)
+class EquipoAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'deporte', 'ciudad', 'sede')
+    list_filter = ('deporte',)
+    search_fields = ('nombre', 'ciudad')
+    filter_horizontal = ('integrantes',)

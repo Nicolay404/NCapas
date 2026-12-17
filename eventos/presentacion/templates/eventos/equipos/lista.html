@@ -1,0 +1,56 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Equipos - Sistema de Eventos Deportivos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Equipos / Clubes</h1>
+    <a href="{% url 'eventos:crear_equipo' %}" class="btn btn-primary">Crear Equipo</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre o ciudad">
+    </div>
+    <div class="col-md-3">
+        <select name="deporte" class="form-select">
+            <option value="">Todos los deportes</option>
+            {% for deporte in deportes %}
+            <option value="{{ deporte.pk }}" {% if deporte.pk == deporte_id %}selected{% endif %}>{{ deporte.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        <a href="{% url 'eventos:lista_equipos' %}" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+{% if equipos %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr><th>Nombre</th><th>Deporte</th><th>Ciudad</th><th>Sede</th><th>Integrantes</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            {% for equipo in equipos %}
+            <tr>
+                <td><strong>{{ equipo.nombre }}</strong></td>
+                <td>{{ equipo.deporte.nombre }}</td>
+                <td>{{ equipo.ciudad }}</td>
+                <td>{{ equipo.sede.nombre|default:"-" }}</td>
+                <td>{{ equipo.integrantes.all|length }}</td>
+                <td>
+                    <a href="{% url 'eventos:detalle_equipo' equipo.pk %}" class="btn btn-sm btn-info">Ver</a>
+                    <a href="{% url 'eventos:editar_equipo' equipo.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                    <a href="{% url 'eventos:eliminar_equipo' equipo.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">No hay equipos que mostrar.</div>
+{% endif %}
+{% endblock %}
