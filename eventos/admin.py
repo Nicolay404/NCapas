@@ -34,3 +34,12 @@ class EventoParticipanteAdmin(admin.ModelAdmin):
     list_filter = ('fecha_inscripcion', 'evento')
     search_fields = ('evento__nombre', 'participante__nombre', 'participante__apellido', 'numero_inscripcion')
     ordering = ('-fecha_inscripcion',)
+
+from .datos.modelos_sedes import Sede
+
+
+@admin.register(Sede)
+class SedeAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'tipo', 'ciudad', 'capacidad', 'disponible')
+    list_filter = ('tipo', 'disponible')
+    search_fields = ('nombre', 'ciudad')
