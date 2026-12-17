@@ -1,0 +1,173 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Reportes y Estadísticas - Sistema de Eventos Deportivos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Reportes y Estadísticas</h1>
+        <p class="text-muted mb-0">Totales consolidados de eventos, participantes e inscripciones.</p>
+    </div>
+    <a href="{% url 'eventos:home' %}" class="btn btn-secondary">Volver al Inicio</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Total de Eventos</h6>
+                <h2 class="text-success">{{ totales.total_eventos }}</h2>
+                <small class="text-muted">Futuros: {{ totales.eventos_futuros }} | Pasados: {{ totales.eventos_pasados }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Total de Participantes</h6>
+                <h2 class="text-info">{{ totales.total_participantes }}</h2>
+                <small class="text-muted">Deportes registrados: {{ totales.total_deportes }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Total de Inscripciones</h6>
+                <h2 class="text-primary">{{ totales.total_inscripciones }}</h2>
+                <small class="text-muted">Participaciones en eventos</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Promedio por Evento</h6>
+                <h2 class="text-warning">{{ totales.promedio_inscripciones }}</h2>
+                <small class="text-muted">Inscripciones / evento</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label for="deporte" class="form-label">Filtrar inscripciones por evento según deporte</label>
+                <select name="deporte" id="deporte" class="form-control">
+                    <option value="">Todos los deportes</option>
+                    {% for deporte in deportes %}
+                        <option value="{{ deporte.pk }}" {% if deporte_id_filtro == deporte.pk %}selected{% endif %}>
+                            {{ deporte.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Aplicar Filtro</button>
+                <a href="{% url 'eventos:panel_reportes' %}" class="btn btn-outline-secondary">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-7 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4 class="card-title mb-3">
+                    Inscripciones por Evento
+                    {% if deporte_seleccionado %}
+                        <span class="badge bg-primary">{{ deporte_seleccionado.nombre }}</span>
+                    {% endif %}
+                </h4>
+                {% if eventos_resumen %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Evento</th>
+                                <th>Deporte</th>
+                                <th>Fecha</th>
+                                <th>Inscritos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for evento in eventos_resumen %}
+                            <tr>
+                                <td><a href="{% url 'eventos:detalle_evento' evento.pk %}">{{ evento.nombre }}</a></td>
+                                <td>{{ evento.deporte.nombre }}</td>
+                                <td>{{ evento.fecha|date:"d/m/Y H:i" }}</td>
+                                <td><strong>{{ evento.total_inscripciones }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info mb-0">No hay eventos registrados para este criterio.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 mb-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Eventos por Deporte</h4>
+                {% if deportes_resumen %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Deporte</th>
+                                <th>Eventos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for deporte in deportes_resumen %}
+                            <tr>
+                                <td>{{ deporte.nombre }}</td>
+                                <td><strong>{{ deporte.total_eventos }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info mb-0">No hay deportes registrados.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Participantes con más Inscripciones</h4>
+                {% if participantes_resumen %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Participante</th>
+                                <th>Eventos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for participante in participantes_resumen %}
+                            <tr>
+                                <td>{{ participante.nombre_completo }}</td>
+                                <td><strong>{{ participante.total_eventos }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info mb-0">No hay participantes registrados.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
