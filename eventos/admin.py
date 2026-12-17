@@ -43,3 +43,13 @@ class SedeAdmin(admin.ModelAdmin):
     list_display = ('nombre', 'tipo', 'ciudad', 'capacidad', 'disponible')
     list_filter = ('tipo', 'disponible')
     search_fields = ('nombre', 'ciudad')
+
+from .datos.modelos_equipos import Equipo
+
+
+@admin.register(Equipo)
+class EquipoAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'deporte', 'ciudad', 'sede')
+    list_filter = ('deporte',)
+    search_fields = ('nombre', 'ciudad')
+    filter_horizontal = ('integrantes',)

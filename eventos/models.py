@@ -1,5 +1,6 @@
 """Django busca los modelos en este archivo. Están definidos en la capa de Acceso a Datos."""
+from .datos.modelos_equipos import Equipo
 from .datos.modelos_sedes import Sede
 from .datos.models import Deporte, Evento, EventoParticipante, Participante
 
-__all__ = ['Deporte', 'Evento', 'EventoParticipante', 'Participante', 'Sede']
+__all__ = ['Deporte', 'Evento', 'EventoParticipante', 'Participante', 'Sede', 'Equipo']
