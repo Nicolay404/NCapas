@@ -1,77 +1,134 @@
 {% extends 'eventos/base.html' %}
+{% load static %}
 
 {% block title %}Inicio - Sistema de Eventos Deportivos{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-        <h1 class="mb-4">Bienvenido al Sistema de Eventos Deportivos</h1>
-        <p class="lead">Gestiona deportes, eventos y participantes de manera eficiente.</p>
+<section class="portada" aria-labelledby="titulo-portada">
+    <div class="portada-rejilla">
+        <div class="portada-texto">
+            <div class="franja-estadio">
+                <span class="pulso-estadio" aria-hidden="true"></span>
+                <span>Mesa de control · Cancha abierta</span>
+            </div>
+            <h1 id="titulo-portada">Cada partido.<br><em>Cada jugada.</em></h1>
+            <p class="portada-bajada">Programa encuentros, gestiona sedes y equipos, acredita asistencia y controla sanciones desde un solo marcador.</p>
+            <div class="portada-acciones">
+                <a class="btn btn-warning btn-lg" href="{% url 'eventos:crear_evento' %}">Programar evento &rarr;</a>
+                <a class="btn btn-estadio-secundario btn-lg" href="{% url 'eventos:lista_encuentros' %}">Ver calendario</a>
+            </div>
+        </div>
+
+        <aside class="tablero-marcador" aria-label="Resumen del torneo">
+            <div class="tablero-cabecera">
+                <span>Marcador general</span>
+                <span class="tablero-codigo">4 CAPAS</span>
+            </div>
+            <dl class="marcador">
+                <div class="marcador-celda">
+                    <dt>Eventos</dt>
+                    <dd>{{ total_eventos }}</dd>
+                </div>
+                <div class="marcador-celda">
+                    <dt>Participantes</dt>
+                    <dd>{{ total_participantes }}</dd>
+                </div>
+                <div class="marcador-celda">
+                    <dt>Deportes</dt>
+                    <dd>{{ total_deportes }}</dd>
+                </div>
+            </dl>
+            <a class="tablero-enlace" href="{% url 'eventos:panel_reportes' %}">Abrir tablero de reportes &rarr;</a>
+        </aside>
+    </div>
+</section>
+
+<div class="cinta" aria-hidden="true">
+    <div>
+        <span>Fútbol</span><span>Atletismo</span><span>Básquet</span><span>Natación</span><span>Tenis</span><span>Vóley</span>
+        <span>Fútbol</span><span>Atletismo</span><span>Básquet</span><span>Natación</span><span>Tenis</span><span>Vóley</span>
     </div>
 </div>
 
-<div class="row mt-4">
-    <div class="col-md-4 mb-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Deportes</h5>
-                <h2 class="text-primary">{{ total_deportes }}</h2>
-                <a href="{% url 'eventos:lista_deportes' %}" class="btn btn-primary">Ver Deportes</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4 mb-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Eventos</h5>
-                <h2 class="text-success">{{ total_eventos }}</h2>
-                <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-success">Ver Eventos</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4 mb-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Participantes</h5>
-                <h2 class="text-info">{{ total_participantes }}</h2>
-                <a href="{% url 'eventos:lista_participantes' %}" class="btn btn-info">Ver Participantes</a>
-            </div>
-        </div>
-    </div>
+<div class="seccion-encabezado">
+    <span class="seccion-indice">01 / Módulos</span>
+    <h2 class="titular">Todo lo que se juega <em>fuera de la cancha</em></h2>
+</div>
+
+<nav class="mosaico" aria-label="Secciones del sistema">
+    <a class="poster grande" href="{% url 'eventos:lista_eventos' %}">
+        <img src="{% static 'img/eventos.jpg' %}" alt="" loading="eager">
+        <span class="poster-num" aria-hidden="true">01</span>
+        <span class="poster-pie">Eventos<small>Torneos activos, sedes e inscritos</small></span>
+    </a>
+    <a class="poster" href="{% url 'eventos:lista_encuentros' %}">
+        <img src="{% static 'img/calendario.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">02</span>
+        <span class="poster-pie">Calendario<small>Quién juega y cuándo</small></span>
+    </a>
+    <a class="poster" href="{% url 'eventos:lista_sedes' %}">
+        <img src="{% static 'img/sedes.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">03</span>
+        <span class="poster-pie">Sedes<small>Escenarios y aforo</small></span>
+    </a>
+    <a class="poster" href="{% url 'eventos:lista_equipos' %}">
+        <img src="{% static 'img/equipos.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">04</span>
+        <span class="poster-pie">Equipos<small>Clubes y plantillas</small></span>
+    </a>
+    <a class="poster" href="{% url 'eventos:lista_participantes' %}">
+        <img src="{% static 'img/participantes.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">05</span>
+        <span class="poster-pie">Participantes<small>Registro y check-in</small></span>
+    </a>
+    <a class="poster" href="{% url 'eventos:lista_sanciones' %}">
+        <img src="{% static 'img/sanciones.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">06</span>
+        <span class="poster-pie">Sanciones<small>Tarjetas e incidencias</small></span>
+    </a>
+    <a class="poster" href="{% url 'eventos:panel_reportes' %}">
+        <img src="{% static 'img/reportes.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">07</span>
+        <span class="poster-pie">Reportes<small>Estadísticas del torneo</small></span>
+    </a>
+    <a class="poster ancho" href="{% url 'eventos:lista_deportes' %}">
+        <img src="{% static 'img/deportes.jpg' %}" alt="" loading="lazy">
+        <span class="poster-num" aria-hidden="true">08</span>
+        <span class="poster-pie">Deportes<small>Catálogo de disciplinas oficiales</small></span>
+    </a>
+</nav>
+
+<div class="seccion-encabezado">
+    <span class="seccion-indice">02 / Cartelera</span>
+    <h2 class="titular">Lo que <em>viene</em></h2>
 </div>
 
 {% if eventos_futuros %}
-<div class="row mt-4">
-    <div class="col-12">
-        <h3>Próximos Eventos</h3>
-        <div class="table-responsive">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Deporte</th>
-                        <th>Fecha</th>
-                        <th>Lugar</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for evento in eventos_futuros %}
-                    <tr>
-                        <td>{{ evento.nombre }}</td>
-                        <td>{{ evento.deporte.nombre }}</td>
-                        <td>{{ evento.fecha|date:"d/m/Y H:i" }}</td>
-                        <td>{{ evento.lugar }}</td>
-                        <td>
-                            <a href="{% url 'eventos:detalle_evento' evento.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+<ol class="boletos">
+    {% for evento in eventos_futuros %}
+    <li class="boleto">
+        <time class="boleto-fecha" datetime="{{ evento.fecha|date:'c' }}">
+            <strong>{{ evento.fecha|date:"d" }}</strong>
+            <span>{{ evento.fecha|date:"M" }}</span>
+        </time>
+        <div class="boleto-cuerpo">
+            <span class="boleto-etiqueta">{{ evento.deporte.nombre }}</span>
+            <h3>{{ evento.nombre }}</h3>
+            <p>{{ evento.lugar }} · {{ evento.fecha|date:"H:i" }} h</p>
         </div>
+        <div class="boleto-accion">
+            <a href="{% url 'eventos:detalle_evento' evento.pk %}" class="btn btn-primary">Abrir ficha &rarr;</a>
+        </div>
+    </li>
+    {% endfor %}
+</ol>
+{% else %}
+<div class="estado-vacio">
+    <div>
+        <h3>Sin partidos programados</h3>
+        <p class="mb-0">La cartelera está despejada. Crea el primer evento para activar el calendario del torneo.</p>
     </div>
+    <a href="{% url 'eventos:crear_evento' %}" class="btn btn-warning">Programar el primero &rarr;</a>
 </div>
 {% endif %}
 {% endblock %}
-

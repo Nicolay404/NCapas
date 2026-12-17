@@ -1,72 +1,856 @@
-/* Estilos personalizados para el Sistema de Eventos Deportivos */
+/* Noche de Estadio · Mesa de Control */
+
+@font-face {
+    font-family: 'Big Shoulders';
+    src: url('../fonts/big-shoulders.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Schibsted Grotesk';
+    src: url('../fonts/schibsted-grotesk.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+:root {
+    --noche: #07190f;
+    --verde: #0f3a24;
+    --cesped: #125430;
+    --lima: #c6f432;
+    --lima-suave: #e9f9b2;
+    --fondo: #eef3e6;
+    --ficha: #ffffff;
+    --tinta: #0c1a12;
+    --suave: #35493e;
+    --linea: #c4d1bf;
+    --rojo: #a3241a;
+    --sombra: 5px 5px 0 var(--noche);
+    --sombra-sm: 3px 3px 0 var(--noche);
+    --chaflan: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    --chaflan-lg: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+    --titulo: 'Big Shoulders', Impact, sans-serif;
+
+    --bs-body-bg: var(--fondo);
+    --bs-body-color: var(--tinta);
+    --bs-body-font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+    --bs-link-color: var(--cesped);
+    --bs-link-color-rgb: 18, 84, 48;
+    --bs-link-hover-color-rgb: 7, 25, 15;
+    --bs-secondary-color: var(--suave);
+}
+
+html, body {
+    overflow-x: clip;
+}
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f8f9fa;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: var(--fondo);
+    background-image: radial-gradient(rgb(12 26 18 / 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
 }
 
-main {
-    flex: 1;
+main { flex: 1; }
+
+:focus-visible {
+    outline: 3px solid var(--cesped);
+    outline-offset: 3px;
 }
 
-.navbar-brand {
-    font-weight: bold;
-    font-size: 1.5rem;
+.cabecera :focus-visible,
+.portada :focus-visible,
+.pie :focus-visible {
+    outline-color: var(--lima);
 }
 
+.saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 2000;
+    background: var(--lima);
+    color: var(--noche);
+    font-weight: 800;
+    padding: .65rem 1.1rem;
+    border: 2px solid var(--noche);
+    text-decoration: none;
+}
+.saltar:focus { top: .6rem; }
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: var(--titulo);
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); line-height: .94; text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: .98; text-transform: uppercase; }
+h3 { font-size: 1.7rem; line-height: 1.05; text-transform: uppercase; }
+em { font-style: normal; color: var(--cesped); }
+
+.table td, .marcador dd, .boleto-fecha strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Cabecera · Barra de control nocturna con chaflán
+   ========================================================= */
+.cabecera {
+    background: var(--noche);
+    border-bottom: 3px solid var(--lima);
+    position: relative;
+    z-index: 30;
+    padding-block: .55rem;
+    --bs-navbar-color: #e8f2e4;
+    --bs-navbar-hover-color: var(--lima);
+    --bs-navbar-active-color: var(--lima);
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: 1.75rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #ffffff !important;
+    padding-block: .25rem;
+}
+.marca em { color: var(--lima); }
+.marca-icono { flex-shrink: 0; transition: transform .25s ease; }
+.marca:hover .marca-icono { transform: rotate(-8deg) scale(1.06); }
+
+.cabecera .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: .95rem;
+    padding-inline: .85rem !important;
+    position: relative;
+}
+.cabecera .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: .85rem;
+    right: .85rem;
+    bottom: .25rem;
+    height: 3px;
+    background: var(--lima);
+}
+
+.cabecera .dropdown-menu {
+    background: var(--ficha);
+    border: 2px solid var(--noche);
+    border-radius: 0;
+    box-shadow: var(--sombra);
+    padding: .35rem;
+    margin-top: .35rem;
+}
+.dropdown-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--tinta);
+}
+.dropdown-item:hover, .dropdown-item:active {
+    background: var(--lima);
+    color: var(--noche);
+}
+
+/* =========================================================
+   Encabezado de páginas interiores (heredado por los 6 módulos)
+   ========================================================= */
+main > .d-flex:first-of-type:has(h1),
+main > h1:first-child {
+    background:
+        linear-gradient(125deg, var(--noche) 0%, var(--noche) 64%, var(--verde) 64%, var(--verde) 100%);
+    color: #ffffff;
+    padding: 2rem 2.25rem;
+    border: 2px solid var(--noche);
+    border-left: 8px solid var(--lima);
+    box-shadow: var(--sombra);
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+}
+main > .d-flex:first-of-type:has(h1)::after,
+main > h1:first-child::after {
+    content: '';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 72px;
+    height: 72px;
+    background: url('../img/isotipo.svg') center / contain no-repeat;
+    opacity: .16;
+    pointer-events: none;
+}
+main > .d-flex:first-of-type h1,
+main > h1:first-child {
+    margin: 0;
+    color: var(--lima);
+    position: relative;
+    z-index: 1;
+}
+main > .d-flex:first-of-type .btn { position: relative; z-index: 1; }
+main > .d-flex:first-of-type .text-muted { color: #dbe8d6 !important; position: relative; z-index: 1; }
+
+/* =========================================================
+   Tarjetas, tablas, listas y formularios (Forma firma: borde 2px + sombra sólida)
+   ========================================================= */
 .card {
-    border: none;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
+    --bs-card-bg: var(--ficha);
+    --bs-card-border-width: 2px;
+    --bs-card-border-color: var(--noche);
+    --bs-card-border-radius: 0;
+    box-shadow: var(--sombra);
+}
+.card-header {
+    background: var(--noche);
+    color: var(--lima);
+    font-family: var(--titulo);
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--noche);
+    border-radius: 0 !important;
 }
 
-.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+.table-responsive {
+    background: var(--ficha);
+    border: 2px solid var(--noche);
+    box-shadow: var(--sombra);
+    margin-bottom: 1.5rem;
 }
-
 .table {
-    background-color: white;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--tinta);
+    --bs-table-striped-bg: #f5f8f0;
+    --bs-table-hover-bg: var(--lima-suave);
+    margin: 0;
+    vertical-align: middle;
+}
+.table > thead > tr > th {
+    --bs-table-bg: var(--noche);
+    --bs-table-color: var(--lima);
+    font-family: var(--titulo);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--lima);
+    padding: .85rem .9rem;
+}
+.table > tbody > tr > td {
+    padding: .8rem .9rem;
+    border-color: var(--linea);
 }
 
-.table-hover tbody tr:hover {
-    background-color: #f1f3f5;
+.list-group {
+    --bs-list-group-bg: var(--ficha);
+    --bs-list-group-border-color: var(--noche);
+    --bs-list-group-border-radius: 0;
 }
 
+/* Botones táctiles con sombra sólida (sin píldoras genéricas) */
 .btn {
-    border-radius: 5px;
-    transition: all 0.3s;
+    --bs-btn-border-radius: 0;
+    --bs-btn-border-width: 2px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    font-weight: 700;
+    padding-inline: 1.25rem;
+    border-color: var(--noche) !important;
+    box-shadow: var(--sombra-sm);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
 }
-
 .btn:hover {
-    transform: scale(1.05);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--noche);
+}
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--noche);
+}
+.btn-sm {
+    min-height: 38px;
+    margin: 0 .15rem .25rem 0;
+    padding-inline: .8rem;
+    box-shadow: 2px 2px 0 var(--noche);
+}
+.btn-primary, .btn-success {
+    --bs-btn-bg: var(--verde);
+    --bs-btn-color: #ffffff;
+    --bs-btn-hover-bg: var(--noche);
+    --bs-btn-hover-color: var(--lima);
+    --bs-btn-active-bg: var(--noche);
+    --bs-btn-active-color: var(--lima);
+}
+.btn-warning {
+    --bs-btn-bg: var(--lima);
+    --bs-btn-color: var(--noche);
+    --bs-btn-hover-bg: #d9ff59;
+    --bs-btn-hover-color: var(--noche);
+    --bs-btn-active-bg: #d9ff59;
+    --bs-btn-active-color: var(--noche);
+}
+.btn-danger {
+    --bs-btn-bg: var(--rojo);
+    --bs-btn-color: #ffffff;
+    --bs-btn-hover-bg: #7a1811;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: #7a1811;
+}
+.btn-secondary, .btn-info, .btn-outline-primary, .btn-outline-secondary {
+    --bs-btn-bg: var(--ficha);
+    --bs-btn-color: var(--tinta);
+    --bs-btn-hover-bg: var(--lima);
+    --bs-btn-hover-color: var(--noche);
+    --bs-btn-active-bg: var(--lima);
+    --bs-btn-active-color: var(--noche);
+}
+.btn-estadio-secundario {
+    background: rgb(7 25 15 / 0.72);
+    color: #ffffff;
+    border: 2px solid var(--lima) !important;
+    box-shadow: 3px 3px 0 var(--lima);
+}
+.btn-estadio-secundario:hover {
+    background: var(--lima);
+    color: var(--noche);
+    box-shadow: 5px 5px 0 #ffffff;
 }
 
+.text-primary, .text-success { color: var(--cesped) !important; }
+.text-info, .text-warning { color: #6e3b00 !important; }
+.text-muted { color: var(--suave) !important; }
+.bg-primary, .bg-success { background-color: var(--verde) !important; }
+.bg-danger { background-color: var(--rojo) !important; }
+.bg-secondary { background-color: var(--suave) !important; }
+.badge { border-radius: 0; font-weight: 700; letter-spacing: 0.02em; padding: .42em .65em; }
+.badge.bg-warning, .badge.bg-info { background-color: var(--lima) !important; color: var(--noche) !important; border: 1px solid var(--noche); }
+
+.form-control, .form-select {
+    min-height: 48px;
+    border: 2px solid var(--noche);
+    border-radius: 0;
+    background-color: var(--ficha);
+    color: var(--tinta);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--cesped);
+    box-shadow: 4px 4px 0 var(--lima);
+}
+.form-check-input {
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 2px solid var(--noche);
+    border-radius: 0;
+}
+.form-check-input:checked {
+    background-color: var(--verde);
+    border-color: var(--noche);
+}
+.form-label { font-weight: 700; }
+
+/* Alertas con sello de confirmación (momento memorable) */
 .alert {
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    border: 2px solid var(--noche);
+    border-left: 10px solid var(--cesped);
+    border-radius: 0;
+    background: var(--ficha);
+    color: var(--tinta);
+    font-weight: 600;
+    box-shadow: var(--sombra-sm);
+}
+.alert-error, .alert-danger { border-left-color: var(--rojo); }
+.sello-etiqueta {
+    display: inline-block;
+    background: var(--noche);
+    color: var(--lima);
+    font-family: var(--titulo);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: .15rem .55rem;
+    flex-shrink: 0;
 }
 
-footer {
-    margin-top: auto;
+/* =========================================================
+   Portada · Escenario nocturno + Tablero de marcador
+   ========================================================= */
+.portada {
+    position: relative;
+    min-height: 33rem;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    color: #ffffff;
+    isolation: isolate;
+    overflow: hidden;
+    border: 2px solid var(--noche);
+    box-shadow: 8px 8px 0 var(--noche);
+    clip-path: var(--chaflan-lg);
+}
+.portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--noche) url('../img/portada.jpg') center right / cover no-repeat;
+}
+.portada::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(95deg, rgb(7 25 15 / 0.94) 0%, rgb(7 25 15 / 0.78) 48%, rgb(7 25 15 / 0.28) 100%),
+        linear-gradient(0deg, rgb(7 25 15 / 0.72) 0%, transparent 45%);
 }
 
-/* Estilos para formularios */
-.form-control:focus {
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+.portada-rejilla {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: end;
 }
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .navbar-brand {
-        font-size: 1.2rem;
+@media (min-width: 992px) {
+    .portada-rejilla {
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
     }
-    
-    .table-responsive {
-        font-size: 0.9rem;
+}
+
+.franja-estadio {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--lima);
+    padding-bottom: .5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid rgb(198 244 50 / 0.45);
+}
+.pulso-estadio {
+    width: 10px;
+    height: 10px;
+    background: var(--lima);
+    display: inline-block;
+}
+
+.portada h1 {
+    font-size: clamp(3.6rem, 8.5vw, 6.8rem);
+    line-height: .88;
+    margin-bottom: 1rem;
+}
+.portada h1 em { color: var(--lima); }
+.portada-bajada {
+    font-size: 1.12rem;
+    line-height: 1.5;
+    max-width: 44ch;
+    color: #e6f0e2;
+    margin-bottom: 1.75rem;
+}
+.portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+}
+
+/* Tablero lateral tipo marcador LED de estadio */
+.tablero-marcador {
+    background: rgb(7 25 15 / 0.88);
+    border: 2px solid var(--lima);
+    padding: 1.25rem;
+    backdrop-filter: blur(6px);
+}
+.tablero-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #dbe8d6;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid rgb(198 244 50 / 0.35);
+    margin-bottom: 1rem;
+}
+.tablero-codigo {
+    background: var(--lima);
+    color: var(--noche);
+    padding: .15rem .45rem;
+    font-weight: 800;
+}
+.marcador {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .75rem;
+    margin: 0 0 1rem;
+}
+.marcador-celda {
+    display: flex;
+    flex-direction: column-reverse;
+    background: rgb(15 58 36 / 0.65);
+    border: 1px solid rgb(198 244 50 / 0.25);
+    padding: .75rem .6rem;
+    text-align: center;
+}
+.marcador dt {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #dbe8d6;
+    margin-top: .25rem;
+}
+.marcador dd {
+    margin: 0;
+    font: 800 2.9rem/1 var(--titulo);
+    color: var(--lima);
+}
+.tablero-enlace {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: .5rem .85rem;
+    background: var(--verde);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgb(198 244 50 / 0.4);
+    transition: background-color .15s ease, color .15s ease;
+}
+.tablero-enlace:hover {
+    background: var(--lima);
+    color: var(--noche);
+}
+
+/* Cinta perimetral LED a sangre completa */
+.cinta {
+    position: relative;
+    left: 50%;
+    width: 106vw;
+    overflow: hidden;
+    background: var(--lima);
+    color: var(--noche);
+    border-block: 2px solid var(--noche);
+    transform: translateX(-50%) rotate(-1.4deg);
+    margin: 2.25rem 0 3rem;
+    padding-block: .55rem;
+}
+.cinta div { display: flex; width: max-content; }
+.cinta span {
+    font: 800 1.9rem/1.15 var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding-inline: 1.5rem;
+}
+.cinta span::after {
+    content: '◆';
+    font-size: .75rem;
+    margin-left: 3rem;
+    vertical-align: middle;
+}
+
+/* Encabezados de sección */
+.seccion-encabezado {
+    margin: 2.75rem 0 1.5rem;
+    border-left: 6px solid var(--noche);
+    padding-left: 1rem;
+}
+.seccion-indice {
+    display: block;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cesped);
+    margin-bottom: .2rem;
+}
+.titular {
+    font-size: clamp(2.2rem, 4.8vw, 3.5rem);
+    line-height: .96;
+    text-transform: uppercase;
+    max-width: 22ch;
+    margin: 0;
+}
+
+/* =========================================================
+   Mosaico de carteles fotográficos
+   ========================================================= */
+.mosaico {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+}
+@media (min-width: 768px) {
+    .mosaico { grid-template-columns: repeat(4, 1fr); }
+    .poster.grande { grid-column: span 2; grid-row: span 2; min-height: 36rem; }
+    .poster.ancho { grid-column: span 2; }
+}
+
+.poster {
+    position: relative;
+    display: block;
+    min-height: 17.5rem;
+    overflow: hidden;
+    color: #ffffff;
+    text-decoration: none;
+    background: var(--noche);
+    border: 2px solid var(--noche);
+    box-shadow: var(--sombra);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+.poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgb(7 25 15 / 0.25) 0%, rgb(7 25 15 / 0.15) 40%, rgb(7 25 15 / 0.92) 100%);
+}
+.poster-num {
+    position: absolute;
+    top: .85rem;
+    left: .85rem;
+    z-index: 2;
+    background: var(--noche);
+    color: var(--lima);
+    border: 1px solid var(--lima);
+    font: 800 1.05rem/1 var(--titulo);
+    letter-spacing: .06em;
+    padding: .25rem .5rem;
+}
+.poster-pie {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 1.25rem 4rem 1.25rem 1.15rem;
+    font: 800 2.05rem/.95 var(--titulo);
+    text-transform: uppercase;
+}
+.poster.grande .poster-pie {
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+}
+.poster-pie small {
+    display: block;
+    margin-top: .3rem;
+    font: 500 .88rem/1.35 'Schibsted Grotesk', sans-serif;
+    text-transform: none;
+    color: #e2eee0;
+}
+.poster::after {
+    content: '→';
+    position: absolute;
+    right: .85rem;
+    bottom: .85rem;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--lima);
+    color: var(--noche);
+    border: 2px solid var(--noche);
+    font-weight: 900;
+    font-size: 1.1rem;
+    transition: transform .25s ease, background-color .25s ease;
+}
+.poster:hover, .poster:focus-visible {
+    color: var(--lima);
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--noche);
+}
+.poster:hover img, .poster:focus-visible img {
+    transform: scale(1.07);
+}
+.poster:hover::after {
+    transform: rotate(-45deg);
+    background: #ffffff;
+}
+
+/* =========================================================
+   Boletos perforados de próximos eventos
+   ========================================================= */
+.boletos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+}
+.boleto {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    background: var(--ficha);
+    border: 2px solid var(--noche);
+    box-shadow: var(--sombra);
+    padding: 1rem 1.35rem 1rem 1rem;
+    position: relative;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.boleto:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--noche);
+}
+.boleto-fecha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.8rem;
+    padding: .75rem .65rem;
+    background: var(--noche);
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-right: 3px dashed var(--lima);
+}
+.boleto-fecha strong {
+    font: 800 3rem/.95 var(--titulo);
+    color: var(--lima);
+}
+.boleto-fecha span {
+    font-size: .85rem;
+    letter-spacing: .1em;
+}
+.boleto-cuerpo { min-width: 0; }
+.boleto-etiqueta {
+    display: inline-block;
+    background: var(--lima-suave);
+    color: var(--noche);
+    border: 1px solid var(--noche);
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .12rem .5rem;
+    margin-bottom: .35rem;
+}
+.boleto-cuerpo h3 { margin: 0 0 .2rem; }
+.boleto-cuerpo p { margin: 0; color: var(--suave); font-weight: 500; }
+
+.estado-vacio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: var(--ficha);
+    border: 2px solid var(--noche);
+    border-left: 10px solid var(--lima);
+    box-shadow: var(--sombra);
+    padding: 1.5rem 1.75rem;
+}
+.estado-vacio h3 { margin: 0 0 .25rem; }
+
+/* =========================================================
+   Pie de página
+   ========================================================= */
+.pie {
+    background: var(--noche);
+    color: #dbe8d6;
+    border-top: 4px solid var(--lima);
+    padding-block: 1.5rem;
+}
+.pie-interior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.pie-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-family: var(--titulo);
+    font-size: 1.4rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* =========================================================
+   Animaciones respetando prefers-reduced-motion
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+    .portada-texto > * { animation: sube .55s cubic-bezier(.2, .8, .2, 1) both; }
+    .portada-texto > :nth-child(2) { animation-delay: .07s; }
+    .portada-texto > :nth-child(3) { animation-delay: .14s; }
+    .portada-texto > :nth-child(4) { animation-delay: .21s; }
+    .tablero-marcador { animation: sube .65s .15s cubic-bezier(.2, .8, .2, 1) both; }
+    .cinta div { animation: corre 24s linear infinite; }
+    .cinta:hover div { animation-play-state: paused; }
+    .alert { animation: sello .38s cubic-bezier(.2, 1.5, .4, 1) both; }
+    .pulso-estadio { animation: latido 1.8s ease-in-out infinite; }
+
+    @keyframes sube {
+        from { opacity: 0; transform: translateY(24px); }
+    }
+    @keyframes corre {
+        to { transform: translateX(-50%); }
+    }
+    @keyframes sello {
+        from { opacity: 0; transform: scale(1.08) rotate(-1.5deg); }
+    }
+    @keyframes latido {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: .45; transform: scale(.82); }
     }
 }
 
+/* =========================================================
+   Composición móvil (≤ 767px)
+   ========================================================= */
+@media (max-width: 767px) {
+    .portada {
+        min-height: 31rem;
+        clip-path: var(--chaflan);
+        box-shadow: 5px 5px 0 var(--noche);
+    }
+    .portada::after {
+        background: linear-gradient(0deg, rgb(7 25 15 / 0.96) 52%, rgb(7 25 15 / 0.45) 100%);
+    }
+    .mosaico {
+        grid-template-columns: 1fr;
+    }
+    .poster { min-height: 14.5rem; }
+    .boleto {
+        grid-template-columns: auto 1fr;
+    }
+    .boleto-accion {
+        grid-column: 1 / -1;
+    }
+    .boleto-accion .btn { width: 100%; }
+    main > .d-flex:first-of-type:has(h1) {
+        padding: 1.5rem 1.25rem;
+    }
+    main > .d-flex:first-of-type:has(h1)::after { display: none; }
+}
