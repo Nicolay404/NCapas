@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views, vistas_equipos, vistas_reportes, vistas_sanciones, vistas_sedes
+from . import views, vistas_asistencia, vistas_equipos, vistas_reportes, vistas_sanciones, vistas_sedes
 
 app_name = 'eventos'
 
@@ -51,5 +51,8 @@ urlpatterns = [
 
     # Reportes
     path('reportes/', vistas_reportes.ReportesDashboardView.as_view(), name='panel_reportes'),
-]
 
+    # Asistencia (check-in)
+    path('eventos/<int:pk>/asistencia/', vistas_asistencia.AsistenciaEventoView.as_view(), name='asistencia_evento'),
+    path('eventos/<int:pk>/asistencia/<int:participante_id>/checkin/', vistas_asistencia.CheckinView.as_view(), name='checkin'),
+]
