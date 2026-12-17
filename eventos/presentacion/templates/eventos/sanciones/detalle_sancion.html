@@ -1,0 +1,47 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Detalle de Sanción - Sistema de Eventos Deportivos{% endblock %}
+
+{% block content %}
+{% if sancion %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ sancion.get_tipo_display }}: {{ sancion.motivo }}</h1>
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Información de la Sanción</h5>
+                <p><strong>Participante:</strong> {{ sancion.participante.nombre_completo }}</p>
+                <p><strong>Evento:</strong> {{ sancion.evento.nombre }} ({{ sancion.evento.deporte.nombre }})</p>
+                <p><strong>Tipo:</strong> {{ sancion.get_tipo_display }}</p>
+                <p><strong>Gravedad:</strong> {{ sancion.get_gravedad_display }}</p>
+                <p><strong>Motivo:</strong> {{ sancion.motivo }}</p>
+                <p><strong>Descripción:</strong> {{ sancion.descripcion|default:"Sin descripción" }}</p>
+                <p>
+                    <strong>Estado:</strong>
+                    {% if sancion.activa %}
+                        <span class="badge bg-danger">Activa</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Resuelta</span>
+                    {% endif %}
+                </p>
+                <p><strong>Fecha de Registro:</strong> {{ sancion.fecha_registro|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Acciones</h5>
+                <a href="{% url 'eventos:editar_sancion' sancion.pk %}" class="btn btn-warning w-100 mb-2">Editar</a>
+                <a href="{% url 'eventos:eliminar_sancion' sancion.pk %}" class="btn btn-danger w-100 mb-2">Eliminar</a>
+                <a href="{% url 'eventos:lista_sanciones' %}" class="btn btn-secondary w-100">Volver a Lista</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">
+    Sanción no encontrada.
+</div>
+{% endif %}
+{% endblock %}

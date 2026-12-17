@@ -1,0 +1,35 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}{{ sede.nombre }} - Sistema de Eventos Deportivos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ sede.nombre }}</h1>
+        <div class="card mt-4">
+            <div class="card-body">
+                <p><strong>Tipo:</strong> {{ sede.get_tipo_display }}</p>
+                <p><strong>Dirección:</strong> {{ sede.direccion }}</p>
+                <p><strong>Ciudad:</strong> {{ sede.ciudad }}</p>
+                <p><strong>Capacidad:</strong> {{ sede.capacidad }} personas</p>
+                <p><strong>Estado:</strong> {% if sede.disponible %}Disponible{% else %}No disponible{% endif %}</p>
+                <p><strong>Deportes:</strong>
+                    {% for deporte in sede.deportes.all %}
+                    <a href="{% url 'eventos:detalle_deporte' deporte.pk %}" class="badge bg-primary">{{ deporte.nombre }}</a>
+                    {% empty %}Sin deportes asignados{% endfor %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Acciones</h5>
+                <a href="{% url 'eventos:editar_sede' sede.pk %}" class="btn btn-warning w-100 mb-2">Editar</a>
+                <a href="{% url 'eventos:eliminar_sede' sede.pk %}" class="btn btn-danger w-100 mb-2">Eliminar</a>
+                <a href="{% url 'eventos:lista_sedes' %}" class="btn btn-secondary w-100">Volver a Lista</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
