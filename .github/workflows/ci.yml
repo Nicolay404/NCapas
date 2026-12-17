@@ -59,7 +59,6 @@ jobs:
       - name: Run tests
         run: |
           python manage.py test --verbosity=2
-        continue-on-error: true
 
   migrations:
     name: Check Migrations
