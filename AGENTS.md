@@ -26,7 +26,7 @@ Identifica con quién trabajas (por `git config user.name` o su usuario de GitHu
 | Nicolay (`nicolay404`) | Sedes / escenarios deportivos | `feature/sedes` | `sedes` |
 | Nicolay (`nicolay404`) | Equipos / clubes | `feature/equipos` | `equipos` |
 | Rafaella (`rafapalacios5`) | Calendario y programación de encuentros | `Calendario-y-programación-de-encuentros` | `calendario` |
-| María Paula (`mpguallo`) | Control de asistencia y acreditación (check-in) | `Control-de-asistencia-y-acreditación-(Check-in)` | `asistencia` |
+| María Paula (`mpguallo`) | Control de asistencia y acreditación (check-in) | `feature/asistencia` | `asistencia` |
 | Hugo (`Ado0104`) | Gestión de sanciones e incidencias | `feature/sanciones` | `sanciones` |
 | Hugo (`Ado0104`) | Reportes y estadísticas del evento | `feature/reportes` | `reportes` |
 
