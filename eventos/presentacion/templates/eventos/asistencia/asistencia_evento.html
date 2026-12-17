@@ -1,0 +1,50 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Asistencia - {{ evento.nombre }}{% endblock %}
+
+{% block content %}
+<h1>Asistencia: {{ evento.nombre }}</h1>
+<p class="text-muted">{{ evento.fecha|date:"d/m/Y H:i" }} · {{ evento.lugar }}</p>
+<p><strong>{{ asistentes }}</strong> de <strong>{{ total }}</strong> inscritos han hecho check-in.</p>
+
+{% if inscripciones %}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Participante</th>
+                <th>Email</th>
+                <th>Estado</th>
+                <th>Hora de check-in</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inscripcion in inscripciones %}
+            <tr>
+                <td>{{ inscripcion.participante.nombre_completo }}</td>
+                <td>{{ inscripcion.participante.email }}</td>
+                {% if inscripcion.asistencia %}
+                <td><span class="badge bg-success">Asistió</span></td>
+                <td>{{ inscripcion.asistencia.fecha_checkin|date:"d/m/Y H:i" }}</td>
+                <td>-</td>
+                {% else %}
+                <td><span class="badge bg-secondary">Pendiente</span></td>
+                <td>-</td>
+                <td>
+                    <form method="post" action="{% url 'eventos:checkin' evento.pk inscripcion.participante.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success">Marcar check-in</button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">No hay participantes inscritos en este evento.</div>
+{% endif %}
+<a href="{% url 'eventos:detalle_evento' evento.pk %}" class="btn btn-secondary">Volver al evento</a>
+{% endblock %}
