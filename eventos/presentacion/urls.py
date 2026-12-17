@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import vistas_sanciones
 
 app_name = 'eventos'
 
@@ -27,5 +28,12 @@ urlpatterns = [
     path('eventos/<int:pk>/', views.EventoDetailView.as_view(), name='detalle_evento'),
     path('eventos/<int:pk>/editar/', views.EventoFormView.as_view(), name='editar_evento'),
     path('eventos/<int:pk>/eliminar/', views.EventoDeleteView.as_view(), name='eliminar_evento'),
+
+    # Sanciones
+    path('sanciones/', vistas_sanciones.SancionListView.as_view(), name='lista_sanciones'),
+    path('sanciones/crear/', vistas_sanciones.SancionFormView.as_view(), name='crear_sancion'),
+    path('sanciones/<int:pk>/', vistas_sanciones.SancionDetailView.as_view(), name='detalle_sancion'),
+    path('sanciones/<int:pk>/editar/', vistas_sanciones.SancionFormView.as_view(), name='editar_sancion'),
+    path('sanciones/<int:pk>/eliminar/', vistas_sanciones.SancionDeleteView.as_view(), name='eliminar_sancion'),
 ]
 
