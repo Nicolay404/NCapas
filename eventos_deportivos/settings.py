@@ -76,9 +76,23 @@ WSGI_APPLICATION = 'eventos_deportivos.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+# Capas en nodos distintos (ADR-0007). Con "todo" (por defecto) el programa corre como siempre.
+# Roles: todo, presentacion, negocio, logica, datos. Cada nodo conoce solo la capa de abajo.
+CAPA_ROL = os.environ.get('CAPA_ROL', 'todo')
+CAPA_SECRETO = os.environ.get('CAPA_SECRETO', '')
+CAPA_URL_NEGOCIO = os.environ.get('CAPA_URL_NEGOCIO', '')
+CAPA_URL_LOGICA = os.environ.get('CAPA_URL_LOGICA', '')
+CAPA_URL_DATOS = os.environ.get('CAPA_URL_DATOS', '')
+TIENE_BASE = CAPA_ROL in ('todo', 'datos')
+
 # PostgreSQL en el nodo de datos (ADR-0005); SQLite en desarrollo local y pruebas.
 # ATOMIC_REQUESTS: cada petición es una transacción (ADR-0006).
-if os.environ.get('POSTGRES_HOST'):
+if not TIENE_BASE:
+    # Los nodos de arriba no tienen base de datos: esta configuración nunca se usa
+    DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}}
+    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+    MESSAGE_STORAGE = 'django.contrib.messages.storage.cookie.CookieStorage'
+elif os.environ.get('POSTGRES_HOST'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -94,7 +108,7 @@ else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': os.environ.get('SQLITE_PATH', BASE_DIR / 'db.sqlite3'),
             'ATOMIC_REQUESTS': True,
         }
     }

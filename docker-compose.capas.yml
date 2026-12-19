@@ -1,0 +1,117 @@
+# Cada capa en su propio nodo (ADR-0007). Un solo archivo para todos: cada persona levanta SOLO su capa
+# con un perfil. Para ensayar todo en una máquina se usa el perfil "todos".
+#
+#   docker compose -f docker-compose.capas.yml --profile presentacion up -d --build   (Rafaella)
+#   docker compose -f docker-compose.capas.yml --profile negocio up -d --build        (Nicolay)
+#   docker compose -f docker-compose.capas.yml --profile logica up -d --build         (María Paula)
+#   docker compose -f docker-compose.capas.yml --profile datos up -d --build          (Hugo)
+#   docker compose -f docker-compose.capas.yml --profile todos up -d --build          (ensayo en una máquina)
+#
+# Las direcciones y el secreto se leen del archivo .env (ver deploy/capas.env.ejemplo y docs/capas-distribuidas.md).
+name: ncapas-capas
+
+x-capa: &capa
+  build: .
+  restart: unless-stopped
+  environment: &entorno
+    DEBUG: "0"
+    ALLOWED_HOSTS: "*"
+    SECRET_KEY: ${SECRET_KEY:-clave-de-demostracion-cambiar}
+    CAPA_SECRETO: ${CAPA_SECRETO:-secreto-de-demostracion-cambiar}
+
+x-gunicorn: &gunicorn "gunicorn eventos_deportivos.wsgi --bind 0.0.0.0:8000 --workers 2 --threads 4 --timeout 60"
+x-salud: &salud
+  test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 2)"]
+  interval: 5s
+  retries: 20
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    profiles: [presentacion, todos]
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:8000:80"
+    volumes:
+      - ./deploy/nginx.capas.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_capas:/static:ro
+    depends_on:
+      presentacion:
+        condition: service_healthy
+    restart: unless-stopped
+
+  presentacion:
+    <<: *capa
+    profiles: [presentacion, todos]
+    command: sh -c "python manage.py collectstatic --noinput && exec $$GUNICORN"
+    environment:
+      <<: *entorno
+      GUNICORN: *gunicorn
+      CAPA_ROL: presentacion
+      CAPA_URL_NEGOCIO: ${CAPA_URL_NEGOCIO:-http://negocio:8000}
+    volumes:
+      - static_capas:/app/staticfiles
+    healthcheck: *salud
+
+  negocio:
+    <<: *capa
+    profiles: [negocio, todos]
+    command: sh -c "exec $$GUNICORN"
+    environment:
+      <<: *entorno
+      GUNICORN: *gunicorn
+      CAPA_ROL: negocio
+      CAPA_URL_LOGICA: ${CAPA_URL_LOGICA:-http://logica:8000}
+    ports:
+      - "${CAPA_BIND:-127.0.0.1}:8001:8000"
+    healthcheck: *salud
+
+  logica:
+    <<: *capa
+    profiles: [logica, todos]
+    command: sh -c "exec $$GUNICORN"
+    environment:
+      <<: *entorno
+      GUNICORN: *gunicorn
+      CAPA_ROL: logica
+      CAPA_URL_DATOS: ${CAPA_URL_DATOS:-http://datos:8000}
+    ports:
+      - "${CAPA_BIND:-127.0.0.1}:8002:8000"
+    healthcheck: *salud
+
+  datos:
+    <<: *capa
+    profiles: [datos, todos]
+    command: sh -c "python manage.py migrate --noinput && exec $$GUNICORN"
+    environment:
+      <<: *entorno
+      GUNICORN: *gunicorn
+      CAPA_ROL: datos
+      POSTGRES_HOST: db
+      POSTGRES_DB: eventos_db
+      POSTGRES_USER: eventos_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eventos_pass}
+    ports:
+      - "${CAPA_BIND:-127.0.0.1}:8003:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck: *salud
+
+  db:
+    image: postgres:15-alpine
+    profiles: [datos, todos]
+    environment:
+      POSTGRES_DB: eventos_db
+      POSTGRES_USER: eventos_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eventos_pass}
+    volumes:
+      - postgres_capas:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventos_user -d eventos_db"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  postgres_capas:
+  static_capas:

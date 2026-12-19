@@ -103,6 +103,10 @@ Abrir http://localhost:8000. Para el panel: `docker compose exec app python mana
 | Aplicación | `app` (Django + gunicorn) | Las cuatro capas | `frontend`, `backend` |
 | Datos | `db` (PostgreSQL) | Persistencia | `backend` (interna) |
 
+### Cada capa en su propio equipo
+
+Para que cada integrante ejecute una capa en su máquina, conectadas por red, ver [docs/capas-distribuidas.md](docs/capas-distribuidas.md).
+
 Las decisiones están en [docs/adr](docs/adr/README.md) y su auditoría en [docs/informe-auditoria-adr.md](docs/informe-auditoria-adr.md).
 
 ## Instalación
