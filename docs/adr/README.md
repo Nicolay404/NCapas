@@ -10,5 +10,6 @@ Formato MADR 4.0.0. Un ADR aceptado no se edita: si la decisión cambia, se escr
 | [0004](0004-aplicar-reglas-en-negocio.md) | Aplicar las reglas solo en Negocio; administración en lectura | proposed | 2026-12-17 |
 | [0005](0005-desplegar-en-tres-nodos.md) | Desplegar en tres nodos Docker | proposed | 2026-12-17 |
 | [0006](0006-proteger-integridad-con-transacciones.md) | Transacción por petición y restricciones en la base | proposed | 2026-12-17 |
+| [0007](0007-ejecutar-cada-capa-en-su-nodo.md) | Ejecutar cada capa en su propio nodo | proposed | 2026-12-18 |
 
 Informe de auditoría: [../informe-auditoria-adr.md](../informe-auditoria-adr.md).

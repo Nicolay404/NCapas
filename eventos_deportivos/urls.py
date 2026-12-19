@@ -17,7 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from eventos.remoto.servidor import capa
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('_capa/', capa),
     path('', include('eventos.presentacion.urls')),
 ]
