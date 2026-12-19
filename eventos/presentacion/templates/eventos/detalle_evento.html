@@ -34,6 +34,20 @@
 <div class="row mt-4">
     <div class="col-12">
         <h3>Participantes Inscritos ({{ participantes.count }})</h3>
+        <form method="post" action="{% url 'eventos:inscribir_participante' evento.pk %}" class="row g-2 mb-3">
+            {% csrf_token %}
+            <div class="col-md-6">
+                <select name="participante" class="form-select" required>
+                    <option value="">Seleccione un participante para inscribir</option>
+                    {% for p in todos_participantes %}
+                    <option value="{{ p.pk }}">{{ p.nombre_completo }} ({{ p.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Inscribir</button>
+            </div>
+        </form>
         {% if participantes %}
         <div class="table-responsive">
             <table class="table table-striped">
@@ -55,6 +69,10 @@
                         <td>{{ participante.telefono|default:"-" }}</td>
                         <td>
                             <a href="{% url 'eventos:detalle_participante' participante.pk %}" class="btn btn-sm btn-info">Ver</a>
+                            <form method="post" action="{% url 'eventos:desinscribir_participante' evento.pk participante.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
+                            </form>
                         </td>
                     </tr>
                     {% endfor %}
