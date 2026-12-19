@@ -88,6 +88,23 @@ El proyecto tiene 4 capas. Cada una solo llama a la que está justo debajo.
 - Django 4.2.27
 - SQLite (incluido en Python)
 
+## Ejecutar con Docker (3 nodos)
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Abrir http://localhost:8000. Para el panel: `docker compose exec app python manage.py createsuperuser`.
+
+| Nodo | Servicio | Función | Red |
+|---|---|---|---|
+| Web | `web` (nginx) | Único puerto publicado; sirve estáticos | `frontend` |
+| Aplicación | `app` (Django + gunicorn) | Las cuatro capas | `frontend`, `backend` |
+| Datos | `db` (PostgreSQL) | Persistencia | `backend` (interna) |
+
+Las decisiones están en [docs/adr](docs/adr/README.md) y su auditoría en [docs/informe-auditoria-adr.md](docs/informe-auditoria-adr.md).
+
 ## Instalación
 
 1. Clonar el repositorio:

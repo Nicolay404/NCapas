@@ -5,8 +5,21 @@ from .datos.modelos_sanciones import Sancion
 from .datos.modelos_calendario import Encuentro
 
 
+class SoloLecturaAdmin(admin.ModelAdmin):
+    """El panel solo consulta: escribir por aquí saltaría las reglas de Negocio (ADR-0004)"""
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
 @admin.register(Deporte)
-class DeporteAdmin(admin.ModelAdmin):
+class DeporteAdmin(SoloLecturaAdmin):
     list_display = ('id', 'nombre', 'fecha_creacion')
     list_filter = ('fecha_creacion',)
     search_fields = ('nombre', 'descripcion')
@@ -14,7 +27,7 @@ class DeporteAdmin(admin.ModelAdmin):
 
 
 @admin.register(Participante)
-class ParticipanteAdmin(admin.ModelAdmin):
+class ParticipanteAdmin(SoloLecturaAdmin):
     list_display = ('id', 'nombre', 'apellido', 'email', 'telefono', 'fecha_creacion')
     list_filter = ('fecha_creacion',)
     search_fields = ('nombre', 'apellido', 'email')
@@ -22,7 +35,7 @@ class ParticipanteAdmin(admin.ModelAdmin):
 
 
 @admin.register(Evento)
-class EventoAdmin(admin.ModelAdmin):
+class EventoAdmin(SoloLecturaAdmin):
     list_display = ('id', 'nombre', 'deporte', 'fecha', 'lugar', 'fecha_creacion')
     list_filter = ('deporte', 'fecha', 'fecha_creacion')
     search_fields = ('nombre', 'lugar', 'descripcion')
@@ -31,7 +44,7 @@ class EventoAdmin(admin.ModelAdmin):
 
 
 @admin.register(EventoParticipante)
-class EventoParticipanteAdmin(admin.ModelAdmin):
+class EventoParticipanteAdmin(SoloLecturaAdmin):
     list_display = ('id', 'evento', 'participante', 'fecha_inscripcion', 'numero_inscripcion')
     list_filter = ('fecha_inscripcion', 'evento')
     search_fields = ('evento__nombre', 'participante__nombre', 'participante__apellido', 'numero_inscripcion')
@@ -40,7 +53,7 @@ class EventoParticipanteAdmin(admin.ModelAdmin):
 
 
 @admin.register(Asistencia)
-class AsistenciaAdmin(admin.ModelAdmin):
+class AsistenciaAdmin(SoloLecturaAdmin):
     list_display = ('id', 'inscripcion', 'fecha_checkin')
     list_filter = ('fecha_checkin',)
     ordering = ('-fecha_checkin',)
@@ -50,14 +63,14 @@ from .datos.modelos_sedes import Sede
 
 
 @admin.register(Sede)
-class SedeAdmin(admin.ModelAdmin):
+class SedeAdmin(SoloLecturaAdmin):
     list_display = ('nombre', 'tipo', 'ciudad', 'capacidad', 'disponible')
     list_filter = ('tipo', 'disponible')
     search_fields = ('nombre', 'ciudad')
 
 
 @admin.register(Sancion)
-class SancionAdmin(admin.ModelAdmin):
+class SancionAdmin(SoloLecturaAdmin):
     list_display = ('id', 'participante', 'evento', 'tipo', 'gravedad', 'activa', 'fecha_registro')
     list_filter = ('tipo', 'gravedad', 'activa', 'fecha_registro')
     search_fields = ('participante__nombre', 'participante__apellido', 'evento__nombre', 'motivo')
@@ -67,7 +80,7 @@ from .datos.modelos_equipos import Equipo
 
 
 @admin.register(Equipo)
-class EquipoAdmin(admin.ModelAdmin):
+class EquipoAdmin(SoloLecturaAdmin):
     list_display = ('nombre', 'deporte', 'ciudad', 'sede')
     list_filter = ('deporte',)
     search_fields = ('nombre', 'ciudad')
@@ -75,7 +88,7 @@ class EquipoAdmin(admin.ModelAdmin):
 
 
 @admin.register(Encuentro)
-class EncuentroAdmin(admin.ModelAdmin):
+class EncuentroAdmin(SoloLecturaAdmin):
     list_display = ('id', 'evento', 'fecha', 'hora', 'lugar', 'fecha_creacion')
     list_filter = ('evento', 'fecha')
     search_fields = ('evento__nombre', 'lugar', 'descripcion')
